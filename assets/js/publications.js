@@ -24,6 +24,7 @@ var Publications = (function () {
   var CACHE_KEY = "pubs-oa-v2";
   var CACHE_MS = 12 * 60 * 60 * 1000;
   var SNAPSHOT_MAX_DAYS = 10;   // older than this, ask OpenAlex directly
+  var MIN_YEAR = 2012;     // anything earlier is another author misattributed to the profile
   var PAGE = 8;            // papers shown before "Show all"
   var AUTHORS_SHOWN = 6;   // authors shown before "+N more"
   var BAR = "#d85a54";     // accent, deepened to pass 3:1 against #f7f7f8 (and the dark background)
@@ -360,8 +361,11 @@ var Publications = (function () {
     ]).then(function (r) {
       var oa = r[0], orcid = r[1], hidden = r[2];
       if (!oa && !orcid.length) throw new Error("No publication source could be loaded");
+      // works with no year are kept; dated ones before MIN_YEAR aren't mine
+      function recent(p) { return !p.year || Number(p.year) >= MIN_YEAR; }
+      orcid = orcid.filter(recent);
       // copies, so the cached works aren't changed by the merge
-      var pubs = oa ? merge(oa.works.map(function (p) { return Object.assign({}, p); }), orcid) : orcid;
+      var pubs = oa ? merge(oa.works.filter(recent).map(function (p) { return Object.assign({}, p); }), orcid) : orcid;
       return enrichByDoi(pubs, cfg).then(function () {
         return enrichFromOrcid(pubs, cfg);
       }).then(function () {
