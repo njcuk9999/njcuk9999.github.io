@@ -48,6 +48,33 @@ var Chrome = (function () {
       }).join("") + "</div>";
   }
 
+  // the old-school / modern switch (theme.js); not on admin.html, which has its own look
+  var hasTheme = !!window.Theme && page !== "admin";
+  function themeLabel() { return t(Theme.isOld() ? "nav.theme.new" : "nav.theme.old"); }
+  function themeIcon() { return Theme.isOld() ? "pe-7s-monitor" : "pe-7s-pen"; }
+  function themeButton() {
+    if (!hasTheme) return "";
+    return '<button type="button" class="theme-toggle" data-theme-toggle title="' + esc(themeLabel()) +
+      '" aria-label="' + esc(themeLabel()) + '" aria-pressed="' + Theme.isOld() + '"><i class="' + themeIcon() + '"></i></button>';
+  }
+  function themeMenuItem() {
+    if (!hasTheme) return "";
+    return '<li class="menu-theme"><a href="#" data-theme-toggle>' + esc(themeLabel()) + ' <i class="' + themeIcon() + '"></i></a></li>';
+  }
+  function syncTheme() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-theme-toggle]"), function (el) {
+      var i = el.querySelector("i");
+      if (i) i.className = themeIcon();
+      if (el.tagName === "BUTTON") {
+        el.title = themeLabel();
+        el.setAttribute("aria-label", themeLabel());
+        el.setAttribute("aria-pressed", String(Theme.isOld()));
+      } else {
+        el.firstChild.nodeValue = themeLabel() + " ";
+      }
+    });
+  }
+
   function sidebar() {
     var items = SECTIONS.map(function (s) {
       return '<li data-nav="' + s[0] + '"' + (s[3] ? " hidden" : "") + '><a href="' + sectionHref(s[0]) + '"' +
@@ -63,7 +90,7 @@ var Chrome = (function () {
       '<div class="sidebar-tools">' + TOOLS.map(function (x) {
         return '<a href="' + x[1] + '" title="' + esc(t(x[3])) + '" aria-label="' + esc(t(x[3])) + '"' +
           (page === x[0] ? ' class="is-active"' : "") + '><i class="' + x[2] + '"></i></a>';
-      }).join("") + langSwitch() + "</div>";
+      }).join("") + themeButton() + langSwitch() + "</div>";
   }
 
   function menu() {
@@ -73,7 +100,7 @@ var Chrome = (function () {
     }).concat(PAGES.concat(TOOLS).map(function (p) {
       return '<li><a href="' + p[1] + '">' + esc(t(p[3])) + ' <i class="' + p[2] + '"></i></a></li>';
     }));
-    return items.join("") + '<li class="menu-lang">' + langSwitch() + "</li>";
+    return items.join("") + themeMenuItem() + '<li class="menu-lang">' + langSwitch() + "</li>";
   }
 
   // show or hide the links to an optional section (news, talks, ...)
@@ -91,7 +118,10 @@ var Chrome = (function () {
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-lang]");
     if (b) { e.preventDefault(); I18n.set(b.getAttribute("data-lang")); }
+    var th = hasTheme && e.target.closest && e.target.closest("[data-theme-toggle]");
+    if (th) { e.preventDefault(); Theme.toggle(); }
   });
+  if (hasTheme) document.addEventListener("themechange", syncTheme);
 
   // on the other pages, check the optional sections' files ourselves;
   // the home page calls Chrome.show() as it renders them

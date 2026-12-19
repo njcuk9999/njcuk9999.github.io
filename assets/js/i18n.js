@@ -31,6 +31,9 @@ var I18n = (function () {
       "nav.contact": "Contact", "nav.cv": "CV", "nav.links": "Useful links",
       "nav.clocks": "World clocks", "nav.admin": "Admin", "nav.menu": "Menu",
       "nav.language": "Language", "nav.preview": "Preview of unsaved changes",
+      "nav.theme.old": "Old school: as an 18th-century book", "nav.theme.new": "Back to the modern page",
+      "old.kicker": "The Astronomical Works of", "old.imprint": "Montréal: Printed for the Author",
+      "old.chap": "Chap.", "old.fig": "Fig.", "old.finis": "Finis.",
 
       "sec.news": "Recently",
       "sec.research": "Links to research",
@@ -146,6 +149,9 @@ var I18n = (function () {
       "nav.contact": "Contact", "nav.cv": "CV", "nav.links": "Liens utiles",
       "nav.clocks": "Horloges du monde", "nav.admin": "Admin", "nav.menu": "Menu",
       "nav.language": "Langue", "nav.preview": "Aperçu des modifications non enregistrées",
+      "nav.theme.old": "À l’ancienne : comme un livre du XVIIIe siècle", "nav.theme.new": "Retour à la page moderne",
+      "old.kicker": "Les Travaux astronomiques de", "old.imprint": "À Montréal, imprimé pour l’Auteur",
+      "old.chap": "Chap.", "old.fig": "Fig.", "old.finis": "Fin.",
 
       "sec.news": "Récemment",
       "sec.research": "Liens vers mes recherches",
@@ -261,6 +267,9 @@ var I18n = (function () {
       "nav.contact": "Contacto", "nav.cv": "CV", "nav.links": "Enlaces útiles",
       "nav.clocks": "Relojes del mundo", "nav.admin": "Admin", "nav.menu": "Menú",
       "nav.language": "Idioma", "nav.preview": "Vista previa de cambios sin guardar",
+      "nav.theme.old": "A la antigua: como un libro del siglo XVIII", "nav.theme.new": "Volver a la página moderna",
+      "old.kicker": "Las Obras astronómicas de", "old.imprint": "En Montreal: impreso para el Autor",
+      "old.chap": "Cap.", "old.fig": "Fig.", "old.finis": "Fin.",
 
       "sec.news": "Novedades",
       "sec.research": "Enlaces a mi investigación",

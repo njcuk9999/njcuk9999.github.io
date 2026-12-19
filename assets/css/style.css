@@ -333,6 +333,27 @@ header{
 }
 .sidebar-tools {
     align-items: center;
+    flex-wrap: wrap;
+    row-gap: 8px;
+    gap: 4px;
+    padding-left: 16px;
+    padding-right: 16px;
+}
+.sidebar-tools a, .sidebar-tools .theme-toggle {
+    padding: 3px;
+    font-size: 24px;
+}
+/* the old-school / modern switch (theme.js, oldschool.css) */
+.sidebar-tools .theme-toggle {
+    display: block;
+    border: 0;
+    background: none;
+    color: #555;
+    line-height: 1;
+    transition: 0.2s ease all;
+}
+.sidebar-tools .theme-toggle:hover, .sidebar-tools .theme-toggle:focus {
+    color: #fff;
 }
 .sidebar-page {
     margin-top: 8px;
@@ -346,7 +367,7 @@ header{
     margin-left: auto;
 }
 .lang-switch button {
-    padding: 5px;
+    padding: 5px 3px;
     border: 0;
     border-radius: 4px;
     background: none;
